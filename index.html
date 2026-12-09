@@ -28,18 +28,14 @@
     avisUrl: "https://www.travaux.com/professionnel/flp-assainissement",
     email: "nopepinfr@gmail.com",
     zone: "Île-de-France",
-    gtmId: "",                             // ex : "GTM-ABC1234"
-    googleAdsConversion: "",               // ex : "AW-123456789/AbCdEfGh" (facultatif)
+    gtmId: "GTM-TTBDMP64",                 // Google Tag Manager (pixel Meta, Google, Axeptio…)
     // FORMULAIRE : adresse qui reçoit les demandes (Formspree, Web3Forms, Make, Zapier, CRM...).
     // Laissée vide, la demande est envoyée sur WhatsApp au 06 29 58 93 34.
     formEndpoint: "https://api.web3forms.com/submit",
     formAccessKey: "f7ffff5e-ab31-4a83-8110-bd8ab60c9773",   // clé Web3Forms
-    // ALERTE WHATSAPP INSTANTANÉE (CallMeBot) : chaque demande est envoyée sur ce WhatsApp
-    callmebotPhone: "+33629589334",
-    callmebotKey: "2145412",
-    // ALERTE TELEGRAM INSTANTANÉE : bot "Demandes NoPépin"
-    telegramToken: "9076537217:AAEGqA8bmO2md7vCP0GjZR1QBCMEENFzuu8",
-    telegramChatId: "9276665831",
+    // ALERTES TELEGRAM / WHATSAPP : gérées côté serveur (scénario Make).
+    // Collez ici l'adresse du webhook Make. Aucun token ni clé ne doit figurer dans cette page.
+    alertWebhook: "",
     reseaux: {                             // vérifiez chaque lien
       Instagram: "https://www.instagram.com/flp.assainissement/",
       TikTok:    "https://www.tiktok.com/@flp.assainissement",
@@ -50,19 +46,10 @@
   };
 </script>
 
-<!-- Consent Mode v2 : tout est refusé par défaut, jusqu'au choix du visiteur -->
+<!-- Google Tag Manager (le consentement est géré par Axeptio, chargé via GTM) -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
   (function(){
-    var saved = null;
-    try { saved = localStorage.getItem("flp_consent"); } catch(e) {}
-    var ok = saved === "granted" ? "granted" : "denied";
-    gtag("consent", "default", {
-      ad_storage: ok, ad_user_data: ok, ad_personalization: ok,
-      analytics_storage: ok, functionality_storage: "granted", security_storage: "granted",
-      wait_for_update: 500
-    });
     var id = window.FLP_CONFIG.gtmId;
     if (id) {
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -349,13 +336,6 @@
   .sticky-call .avail b{display:block;color:var(--cyan);font-size:.9rem}
 
   /* Bandeau cookies */
-  .consent{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;background:var(--white);color:var(--anthracite);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.28);padding:12px 14px;font-size:.76rem;line-height:1.4;display:none;max-width:520px;margin:0 auto}
-  .consent.show{display:block}
-  .consent p{margin-bottom:10px}
-  .consent .row{display:flex;gap:8px}
-  .consent button{flex:1;min-height:42px;border-radius:10px;font:600 .88rem var(--sans);cursor:pointer;border:1px solid var(--night)}
-  .consent .yes{background:var(--night);color:var(--white)}
-  .consent .no{background:var(--white);color:var(--night)}
 
   @media (max-width:359px){.sticky-call .avail{display:none}.btn .t b{font-size:1.1rem}}
   @media (max-width:719px){.top-phone .num{display:none}}
@@ -364,7 +344,6 @@
     body{padding-bottom:0;font-size:17px}
     section{padding:88px 0}
     .sticky-call{display:none}
-    .consent{bottom:20px;left:20px;right:auto;font-size:.86rem;padding:18px}
     .top .wrap{height:78px}.logo img{height:58px}
     .cards{grid-template-columns:1fr 1fr}
     .grid-sol{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -485,8 +464,6 @@
   .lf .det input:checked+span{border-color:var(--cyan-dark);background:var(--cyan-soft)}
   .lf .det input:checked+span::before{content:"✓";margin-right:6px}
   .lf .det input:focus-visible+span{outline:2px solid var(--cyan-dark);outline-offset:2px}
-  .lf .consent-l{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;font-weight:400;color:var(--muted);line-height:1.4}
-  .lf .consent-l input{width:20px;height:20px;min-height:0;flex:none;margin-top:1px;accent-color:var(--cyan-dark)}
   .lf button[type=submit]{min-height:58px;border:0;border-radius:12px;background:var(--cyan);color:var(--night);font:700 1.05rem var(--sans);letter-spacing:.03em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 22px rgba(228,250,115,.35)}
   .lf button[type=submit]:hover{background:#EEFD9E}
   .lf button[disabled]{opacity:.6;cursor:wait}
@@ -620,7 +597,7 @@
         <p id="done-text">Nous vous rappelons en moins de 15 minutes.</p>
         <a class="btn btn-wa" id="done-wa" href="" target="_blank" rel="noopener" style="display:none"><svg><use href="#i-chat"/></svg><span class="t"><small>Dernière étape</small><b>Envoyer sur WhatsApp</b></span></a>
       </div>
-      <p class="lock">🔒 Vos informations servent uniquement à traiter votre demande.</p>
+      <p class="lock">🔒 Vos informations servent uniquement à traiter votre demande. <a href="confidentialite.html">En savoir plus</a></p>
       <p class="or-call">Urgent&nbsp;? Appelez le <a href="tel:" data-call="formulaire" data-tel-text>06 29 58 93 34</a></p>
     </div>
   </div>
@@ -899,6 +876,11 @@
 <footer>
   <div class="wrap">
     <p class="tag">Tous travaux d’assainissement</p>
+    <nav class="legal" aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+      <a href="#" id="gerer-cookies">Gérer mes cookies</a>
+    </nav>
     <p>© <span id="year">2026</span> NoPépin</p>
   </div>
 </footer>
@@ -909,11 +891,6 @@
 <div class="sticky-call">
   <div class="avail"><b>24h/24</b>7j/7</div>
   <a class="btn btn-call" href="tel:" data-call="barre-mobile"><svg><use href="#i-phone"/></svg><span class="t"><small>Appeler un technicien</small><b data-tel-text>06 29 58 93 34</b></span></a>
-</div>
-
-<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Gestion des cookies">
-  <p>Nous utilisons des cookies de mesure d’audience et publicitaires pour mesurer l’efficacité de nos annonces. <a href="confidentialite.html">En savoir plus</a></p>
-  <div class="row"><button type="button" class="no" id="consent-no">Refuser</button><button type="button" class="yes" id="consent-yes">Accepter</button></div>
 </div>
 
 <script>
@@ -929,14 +906,15 @@
   document.querySelectorAll("[data-mail-text]").forEach(el => el.textContent = C.email);
   document.querySelectorAll("[data-zone]").forEach(el => el.textContent = C.zone);
   document.getElementById("year").textContent = new Date().getFullYear();
+  const gc = document.getElementById("gerer-cookies");
+  if (gc) gc.addEventListener("click", e => { e.preventDefault(); window.openAxeptioCookies && window.openAxeptioCookies(); });
 
-  // Suivi des clics d'appel / email / réseaux (GTM, GA4, Google Ads)
+  // Suivi des clics d'appel / email / réseaux (GTM)
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-call],[data-mail],[data-social],[data-wa],[data-avis]");
     if (!a) return;
     if (a.dataset.call !== undefined) {
       dataLayer.push({ event: "clic_appel", cta_position: a.dataset.call, phone_number: C.telLien });
-      if (C.googleAdsConversion) gtag("event", "conversion", { send_to: C.googleAdsConversion });
     } else if (a.dataset.wa !== undefined) dataLayer.push({ event: "clic_whatsapp", cta_position: a.dataset.wa });
     else if (a.dataset.avis !== undefined) dataLayer.push({ event: "clic_avis" });
     else if (a.dataset.mail !== undefined) dataLayer.push({ event: "clic_email" });
@@ -1176,25 +1154,9 @@
       }
       delete data.site_web;
       const payload = Object.assign({}, data, utm, { page: location.href.split("?")[0], date: new Date().toLocaleString("fr-FR") });
-      dataLayer.push({ event: "formulaire_envoye", probleme: data.probleme, ville: data.ville });
-      if (typeof fbq === "function") fbq("track", "Lead");
-      if (C.googleAdsConversion) gtag("event", "conversion", { send_to: C.googleAdsConversion });
-      if (C.telegramToken && C.telegramChatId) {
-        const tgTxt = ["🔔 NOUVELLE DEMANDE NOPÉPIN", "Problème : " + data.probleme, "Nom : " + data.nom, "Ville : " + data.ville, "Téléphone : " + data.telephone]
-          .concat(data.details ? ["Détail : " + data.details] : [], data.message ? ["Précisions : " + data.message] : [], ["Reçu le " + new Date().toLocaleString("fr-FR")]).join("\n");
-        const tgUrl = "https://api.telegram.org/bot" + C.telegramToken + "/sendMessage?chat_id=" + encodeURIComponent(C.telegramChatId) + "&text=" + encodeURIComponent(tgTxt);
-        const tgImg = () => { try { window._tg = new Image(); window._tg.src = tgUrl; } catch (e) {} };
-        try { fetch(tgUrl, { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(tgImg); } catch (e) { tgImg(); }
-      }
-      if (C.callmebotPhone && C.callmebotKey) {
-        const propre = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ,.+@-]/g, " ").replace(/\s+/g, " ").trim();
-        const d = new Date(), z = n => String(n).padStart(2, "0");
-        const quand = z(d.getDate()) + "-" + z(d.getMonth() + 1) + " a " + z(d.getHours()) + "h" + z(d.getMinutes());
-        const alerte = ["NOUVELLE DEMANDE NOPEPIN", "Probleme - " + propre(data.probleme), "Nom - " + propre(data.nom), "Ville - " + propre(data.ville), "Telephone - " + propre(data.telephone)]
-          .concat(data.details ? ["Detail - " + propre(data.details)] : [], data.message ? ["Precisions - " + propre(data.message)] : [], ["Recu le " + quand]).join("\n");
-        const waUrl = "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(C.callmebotPhone) + "&apikey=" + encodeURIComponent(C.callmebotKey) + "&text=" + encodeURIComponent(alerte);
-        const waImg = () => { try { window._cmb = new Image(); window._cmb.src = waUrl; } catch (e) {} };
-        try { fetch(waUrl, { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(waImg); } catch (e) { waImg(); }
+      if (C.alertWebhook) {
+        // Alerte Telegram / WhatsApp déclenchée côté serveur (Make) : aucun secret dans la page
+        try { fetch(C.alertWebhook, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(payload) }).catch(() => {}); } catch (e) {}
       }
       if (!C.formEndpoint) {
         const txt = `Demande de rappel NoPépin\nProblème : ${data.probleme}\nNom : ${data.nom}\nVille : ${data.ville}\nTéléphone : ${data.telephone}` + (data.details ? `\nDétail : ${data.details}` : "") + (data.message ? `\nPrécisions : ${data.message}` : "");
@@ -1206,6 +1168,7 @@
         const body = C.formAccessKey ? Object.assign({ access_key: C.formAccessKey, subject: "Nouvelle demande de rappel — " + data.probleme }, payload) : payload;
         const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error(r.status);
+        dataLayer.push({ event: "formulaire_envoye", probleme: data.probleme, ville: data.ville });
         showDone();
       } catch (x) {
         btn.disabled = false; btn.textContent = "Être rappelé rapidement";
@@ -1213,21 +1176,6 @@
       }
     });
   }
-
-  // Consentement RGPD
-  const box = document.getElementById("consent");
-  let saved = null;
-  try { saved = localStorage.getItem("flp_consent"); } catch (e) {}
-  if (!saved) box.classList.add("show");
-  const setConsent = v => {
-    try { localStorage.setItem("flp_consent", v); } catch (e) {}
-    gtag("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
-    dataLayer.push({ event: "consent_update", consent: v });
-    box.classList.remove("show");
-  };
-  document.getElementById("consent-yes").onclick = () => setConsent("granted");
-  document.getElementById("consent-no").onclick = () => setConsent("denied");
-  const oc = document.getElementById("open-consent"); if (oc) oc.onclick = () => box.classList.add("show");
 }
 </script>
 <script>
