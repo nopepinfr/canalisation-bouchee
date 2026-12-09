@@ -28,7 +28,7 @@
     avisUrl: "https://www.travaux.com/professionnel/flp-assainissement",
     email: "nopepinfr@gmail.com",
     zone: "Île-de-France",
-    gtmId: "GTM-TTBDMP64",                 // Google Tag Manager (pixel Meta, Google, Axeptio…)
+    gtmId: "GTM-TTBDMP64",                 // Google Tag Manager (pixel Meta, Google)
     // FORMULAIRE : adresse qui reçoit les demandes (Formspree, Web3Forms, Make, Zapier, CRM...).
     // Laissée vide, la demande est envoyée sur WhatsApp au 06 29 58 93 34.
     formEndpoint: "https://api.web3forms.com/submit",
@@ -46,16 +46,42 @@
   };
 </script>
 
-<!-- Google Tag Manager (le consentement est géré par Axeptio, chargé via GTM) -->
+<!-- Google Consent Mode v2 (lit le cookie nopepin_consent) puis Google Tag Manager -->
 <script>
   window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
   (function(){
+    var CONSENT_VERSION = 1;
+    function read(){
+      var m = document.cookie.match(/(?:^|;\s*)nopepin_consent=([^;]*)/);
+      if (!m) return null;
+      try { var c = JSON.parse(decodeURIComponent(m[1])); return (c && c.version === CONSENT_VERSION) ? c : null; } catch (e) { return null; }
+    }
+    var c = read();
+    window.__nopepinConsent = c;
+    var ads = c && c.google_ads === true ? "granted" : "denied";
+    var ana = c && c.analytics === true ? "granted" : "denied";
+    gtag("consent", "default", {
+      ad_storage: ads, ad_user_data: ads, ad_personalization: ads,
+      analytics_storage: ana,
+      functionality_storage: "denied", personalization_storage: "denied",
+      security_storage: "granted",
+      wait_for_update: 500
+    });
     var id = window.FLP_CONFIG.gtmId;
     if (id) {
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
       var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
       j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer',id);
+    }
+    if (c) {
+      dataLayer.push({
+        event: "cookie_consent_update",
+        consent_meta: c.meta === true ? "granted" : "denied",
+        consent_google_ads: ads,
+        consent_analytics: ana
+      });
     }
   })();
 </script>
@@ -878,8 +904,8 @@
     <p class="tag">Tous travaux d’assainissement</p>
     <nav class="legal" aria-label="Informations légales">
       <a href="mentions-legales.html">Mentions légales</a>
-      <a href="confidentialite.html">Politique de confidentialité</a>
-      <a href="#" id="gerer-cookies">Gérer mes cookies</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="#gerer-cookies" data-open-cookies>Gérer mes cookies</a>
     </nav>
     <p>© <span id="year">2026</span> NoPépin</p>
   </div>
@@ -906,8 +932,6 @@
   document.querySelectorAll("[data-mail-text]").forEach(el => el.textContent = C.email);
   document.querySelectorAll("[data-zone]").forEach(el => el.textContent = C.zone);
   document.getElementById("year").textContent = new Date().getFullYear();
-  const gc = document.getElementById("gerer-cookies");
-  if (gc) gc.addEventListener("click", e => { e.preventDefault(); window.openAxeptioCookies && window.openAxeptioCookies(); });
 
   // Suivi des clics d'appel / email / réseaux (GTM)
   document.addEventListener("click", e => {
@@ -1176,6 +1200,162 @@
       }
     });
   }
+}
+</script>
+<!-- Bannière cookies NoPépin (RGPD / CNIL) -->
+<style>
+  .cc{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:var(--white);color:var(--anthracite);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 40px rgba(20,46,140,.25);font-size:.84rem;line-height:1.5;max-height:calc(100vh - 104px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+  .cc[hidden],.cc-view[hidden]{display:none}
+  .cc:focus{outline:none}
+  .cc-view{padding:16px 16px 14px}
+  .cc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .cc h2{font:700 1.02rem/1.3 var(--sans);color:var(--night);margin:0}
+  .cc p{margin:0 0 12px;color:var(--anthracite)}
+  .cc a{color:var(--cyan-dark);font-weight:600}
+  .cc-skip{background:none;border:0;padding:2px 0;font:500 .76rem var(--sans);color:var(--muted);text-decoration:underline;cursor:pointer;white-space:nowrap;min-height:32px}
+  .cc-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .cc-btn{min-height:44px;padding:8px 6px;border-radius:10px;border:1.5px solid var(--night);background:var(--white);color:var(--night);font:600 .8rem/1.2 var(--sans);cursor:pointer}
+  .cc-btn:hover{background:var(--grey-bg)}
+  .cc button:focus-visible,.cc a:focus-visible,.cc summary:focus-visible{outline:3px solid var(--cyan-dark);outline-offset:2px}
+  .cc-cats{list-style:none;margin:6px 0 14px;padding:0;border-top:1px solid var(--line)}
+  .cc-cat{border-bottom:1px solid var(--line);padding:10px 0}
+  .cc-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .cc-row b{font-weight:600;color:var(--night);font-size:.88rem}
+  .cc-row small{display:block;color:var(--muted);font-size:.74rem}
+  .cc-sw{position:relative;flex:none;width:50px;height:28px;border-radius:99px;border:2px solid #8A93A0;background:#C9CFD6;cursor:pointer;padding:0}
+  .cc-sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+  .cc-sw[aria-checked="true"]{background:var(--cyan-dark);border-color:var(--cyan-dark)}
+  .cc-sw[aria-checked="true"]::after{transform:translateX(22px)}
+  .cc-sw[disabled]{opacity:.6;cursor:not-allowed}
+  .cc-state{font-size:.72rem;color:var(--muted);margin-right:6px}
+  .cc details{margin-top:4px;border:0}
+  .cc summary{cursor:pointer;color:var(--cyan-dark);font-weight:600;font-size:.78rem;min-height:28px;padding:0;display:inline-flex;align-items:center;gap:6px;justify-content:flex-start}
+  .cc summary::before{content:"▸";font-size:.7rem;transition:transform .15s}
+  .cc details[open] summary::before{transform:rotate(90deg)}
+  .cc dl{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:3px 10px;margin:6px 0 2px;font-size:.78rem}
+  .cc dt{font-weight:600;color:var(--night)}.cc dd{margin:0}
+  @media(min-width:900px){
+    .cc{left:20px;right:auto;bottom:20px;width:440px;max-height:calc(100vh - 40px)}
+  }
+  @media (prefers-reduced-motion:reduce){.cc-sw::after{transition:none}}
+</style>
+<div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-title" tabindex="-1" hidden>
+  <div class="cc-view" id="cc-main">
+    <div class="cc-top">
+      <h2 id="cc-title">Vos choix sur les cookies</h2>
+      <button type="button" class="cc-skip" data-cc="refuse">Continuer sans accepter</button>
+    </div>
+    <p>Avec votre accord, nous et nos partenaires <b>Meta</b> et <b>Google</b> utilisons des cookies pour <b>mesurer l’efficacité de nos publicités</b> et <b>l’audience du site</b>. Votre choix est conservé <b>6 mois</b>. Vous pouvez changer d’avis à tout moment via « Gérer mes cookies » en bas de page. <a href="confidentialite.html#cookies">Politique de confidentialité</a></p>
+    <div class="cc-btns">
+      <button type="button" class="cc-btn" data-cc="refuse">Tout refuser</button>
+      <button type="button" class="cc-btn" data-cc="custom">Personnaliser</button>
+      <button type="button" class="cc-btn" data-cc="accept">Tout accepter</button>
+    </div>
+  </div>
+  <div class="cc-view" id="cc-prefs" hidden>
+    <div class="cc-top">
+      <h2 id="cc-title-prefs">Personnaliser mes choix</h2>
+      <button type="button" class="cc-skip" data-cc="refuse">Continuer sans accepter</button>
+    </div>
+    <p>Activez ou désactivez chaque catégorie. Seuls les cookies nécessaires sont toujours actifs. <a href="confidentialite.html#cookies">En savoir plus</a></p>
+    <ul class="cc-cats">
+      <li class="cc-cat">
+        <div class="cc-row"><span><b id="cc-l-nec">Nécessaires</b><small>Fonctionnement du site</small></span><span><span class="cc-state">Toujours actifs</span><button type="button" class="cc-sw" role="switch" aria-checked="true" aria-labelledby="cc-l-nec" disabled></button></span></div>
+        <details><summary>En savoir plus</summary><dl><dt>Fournisseur</dt><dd>NoPépin</dd><dt>Finalité</dt><dd>Mémoriser vos choix sur les cookies (et servir de preuve de votre consentement).</dd><dt>Cookies</dt><dd>nopepin_consent</dd><dt>Durée</dt><dd>6 mois</dd></dl></details>
+      </li>
+      <li class="cc-cat">
+        <div class="cc-row"><span><b id="cc-l-meta">Publicité Meta</b><small>Facebook, Instagram</small></span><button type="button" class="cc-sw" role="switch" aria-checked="false" aria-labelledby="cc-l-meta" data-key="meta"></button></div>
+        <details><summary>En savoir plus</summary><dl><dt>Fournisseur</dt><dd>Meta Platforms Ireland (Facebook, Instagram)</dd><dt>Finalité</dt><dd>Mesurer l’efficacité de nos publicités Facebook et Instagram (visites, demandes de rappel).</dd><dt>Cookies</dt><dd>_fbp, _fbc</dd><dt>Durée</dt><dd>3 mois</dd></dl></details>
+      </li>
+      <li class="cc-cat">
+        <div class="cc-row"><span><b id="cc-l-gads">Publicité Google</b><small>Google Ads</small></span><button type="button" class="cc-sw" role="switch" aria-checked="false" aria-labelledby="cc-l-gads" data-key="google_ads"></button></div>
+        <details><summary>En savoir plus</summary><dl><dt>Fournisseur</dt><dd>Google Ireland (Google Ads)</dd><dt>Finalité</dt><dd>Mesurer l’efficacité de nos annonces Google (conversions).</dd><dt>Cookies</dt><dd>_gcl_au</dd><dt>Durée</dt><dd>3 mois</dd></dl></details>
+      </li>
+      <li class="cc-cat">
+        <div class="cc-row"><span><b id="cc-l-ana">Mesure d’audience</b><small>Google Analytics (prévu, pas encore actif)</small></span><button type="button" class="cc-sw" role="switch" aria-checked="false" aria-labelledby="cc-l-ana" data-key="analytics"></button></div>
+        <details><summary>En savoir plus</summary><dl><dt>Fournisseur</dt><dd>Google Ireland (Google Analytics)</dd><dt>Finalité</dt><dd>Compter les visites et comprendre comment le site est utilisé. Service prévu, pas encore actif.</dd><dt>Cookies</dt><dd>_ga, _ga_*</dd><dt>Durée</dt><dd>13 mois maximum</dd></dl></details>
+      </li>
+    </ul>
+    <div class="cc-btns">
+      <button type="button" class="cc-btn" data-cc="refuse">Tout refuser</button>
+      <button type="button" class="cc-btn" data-cc="save">Enregistrer mes choix</button>
+      <button type="button" class="cc-btn" data-cc="accept">Tout accepter</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+  const CONSENT_VERSION = 1;
+  const COOKIE = "nopepin_consent";
+  const MAX_AGE = 15552000; // 180 jours
+  const KEYS = ["meta", "google_ads", "analytics"];
+  const box = document.getElementById("cc");
+  const main = document.getElementById("cc-main");
+  const prefs = document.getElementById("cc-prefs");
+  const sws = Array.from(box.querySelectorAll(".cc-sw[data-key]"));
+
+  const read = () => {
+    const m = document.cookie.match(/(?:^|;\s*)nopepin_consent=([^;]*)/);
+    if (!m) return null;
+    try { const c = JSON.parse(decodeURIComponent(m[1])); return c && c.version === CONSENT_VERSION ? c : null; } catch (e) { return null; }
+  };
+  const st = v => v ? "granted" : "denied";
+
+  // Suppression des cookies d'un fournisseur (domaine courant + domaines parents, path /)
+  const PREFIX = { meta: ["_fbp", "_fbc"], google_ads: ["_gcl"], analytics: ["_ga"] };
+  const wipe = key => {
+    const names = document.cookie.split(";").map(x => x.split("=")[0].trim()).filter(Boolean);
+    const host = location.hostname, parts = host.split(".");
+    const domains = [""];
+    for (let i = 0; i < parts.length - 1; i++) { const d = parts.slice(i).join("."); domains.push(d, "." + d); }
+    names.filter(n => PREFIX[key].some(p => n === p || n.indexOf(p) === 0)).forEach(n => {
+      domains.forEach(d => { document.cookie = n + "=; path=/; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT" + (d ? "; domain=" + d : ""); });
+    });
+  };
+
+  const save = choice => {
+    const prev = read();
+    const c = { meta: !!choice.meta, google_ads: !!choice.google_ads, analytics: !!choice.analytics, date: new Date().toISOString(), version: CONSENT_VERSION };
+    document.cookie = COOKIE + "=" + encodeURIComponent(JSON.stringify(c)) + "; path=/; max-age=" + MAX_AGE + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+    const ads = st(c.google_ads), ana = st(c.analytics);
+    gtag("consent", "update", { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: ana, functionality_storage: "denied", personalization_storage: "denied", security_storage: "granted" });
+    dataLayer.push({ event: "cookie_consent_update", consent_meta: st(c.meta), consent_google_ads: ads, consent_analytics: ana });
+    KEYS.forEach(k => { if (!c[k] && (!prev || prev[k])) wipe(k); });
+    window.__nopepinConsent = c;
+    close();
+  };
+
+  let lastFocus = null;
+  const show = view => {
+    main.hidden = view !== "main";
+    prefs.hidden = view !== "prefs";
+    box.setAttribute("aria-labelledby", view === "prefs" ? "cc-title-prefs" : "cc-title");
+    if (view === "prefs") { const c = read() || {}; sws.forEach(s => s.setAttribute("aria-checked", c[s.dataset.key] === true ? "true" : "false")); }
+    if (box.hidden) { lastFocus = document.activeElement; box.hidden = false; }
+    box.scrollTop = 0;
+    box.focus();
+  };
+  const close = () => {
+    box.hidden = true;
+    if (lastFocus && lastFocus !== document.body && document.contains(lastFocus)) { try { lastFocus.focus(); } catch (e) {} }
+  };
+
+  sws.forEach(s => s.addEventListener("click", () => s.setAttribute("aria-checked", s.getAttribute("aria-checked") === "true" ? "false" : "true")));
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-cc]"); if (!b) return;
+    const a = b.dataset.cc;
+    if (a === "accept") save({ meta: true, google_ads: true, analytics: true });
+    else if (a === "refuse") save({ meta: false, google_ads: false, analytics: false });
+    else if (a === "custom") show("prefs");
+    else if (a === "save") { const c = {}; sws.forEach(s => c[s.dataset.key] = s.getAttribute("aria-checked") === "true"); save(c); }
+  });
+  box.addEventListener("keydown", e => { if (e.key === "Escape" && read()) close(); });
+
+  window.openCookieSettings = () => show("prefs");
+  document.querySelectorAll("[data-open-cookies]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); window.openCookieSettings(); }));
+
+  if (location.hash === "#gerer-cookies") show("prefs");
+  else if (!read()) show("main");
 }
 </script>
 <script>

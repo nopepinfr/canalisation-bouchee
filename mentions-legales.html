@@ -6,14 +6,6 @@
 <title>Mentions légales | NoPépin</title>
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="assets/img/favicon-nopepin.png">
-<!-- Google Tag Manager (Axeptio y est chargé : nécessaire pour « Gérer mes cookies ») -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-TTBDMP64');
-</script>
 <style>
   @font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url(assets/fonts/poppins-latin-400-normal.woff2) format("woff2")}
   @font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url(assets/fonts/poppins-latin-600-normal.woff2) format("woff2")}
@@ -60,12 +52,12 @@
   <h2>Éditeur du site</h2>
   <dl>
     <dt>Nom commercial</dt><dd>NoPépin</dd>
-    <dt>Raison sociale</dt><dd><mark class="todo">[À compléter : raison sociale]</mark></dd>
-    <dt>Forme juridique et capital</dt><dd><mark class="todo">[À compléter : ex. SAS au capital de … €]</mark></dd>
-    <dt>SIRET</dt><dd><mark class="todo">[À compléter : n° SIRET]</mark></dd>
-    <dt>RCS</dt><dd><mark class="todo">[À compléter : ex. RCS Évry …]</mark></dd>
-    <dt>N° de TVA intracommunautaire</dt><dd><mark class="todo">[À compléter, si applicable]</mark></dd>
-    <dt>Siège social</dt><dd><mark class="todo">[À compléter : adresse complète]</mark></dd>
+    <dt>Exploitant</dt><dd>Yanis LEVISTRE GALLETTA, entrepreneur individuel (EI)</dd>
+    <dt>SIREN</dt><dd>923 684 575</dd>
+    <dt>SIRET</dt><dd>923 684 575 00023</dd>
+    <dt>Immatriculation</dt><dd>Registre national des entreprises (RNE)</dd>
+    <dt>Code APE</dt><dd>70.22Z</dd>
+    <dt>Adresse</dt><dd>82 rue Canoville, 91540 Mennecy</dd>
     <dt>Téléphone</dt><dd><a href="tel:+33629589334">06 29 58 93 34</a></dd>
     <dt>E-mail</dt><dd><a href="mailto:nopepinfr@gmail.com">nopepinfr@gmail.com</a></dd>
   </dl>
@@ -73,7 +65,7 @@
 
 <section>
   <h2>Responsable de la publication</h2>
-  <p><mark class="todo">[À compléter : prénom, nom et qualité, ex. Présidente]</mark></p>
+  <p>Yanis LEVISTRE GALLETTA</p>
 </section>
 
 <section>
@@ -92,25 +84,20 @@
 
 <section>
   <h2>Données personnelles et cookies</h2>
-  <p>Le traitement des informations envoyées via le formulaire de rappel et l’utilisation des cookies sont décrits dans notre <a href="confidentialite.html">politique de confidentialité</a>. Vous pouvez modifier vos choix de cookies à tout moment : <button type="button" class="link gerer-cookies">gérer mes cookies</button>.</p>
+  <p>Le traitement des informations envoyées via le formulaire de rappel et l’utilisation des cookies sont décrits dans notre <a href="confidentialite.html">politique de confidentialité</a>. Vous pouvez modifier vos choix de cookies à tout moment : <a href="index.html#gerer-cookies">gérer mes cookies</a>.</p>
 </section>
 
-<section>
-  <h2>Médiation de la consommation</h2>
-  <p>Conformément au Code de la consommation, en cas de litige non résolu avec nous, vous pouvez recourir gratuitement au médiateur de la consommation suivant : <mark class="todo">[À compléter : nom, adresse et site du médiateur]</mark>.</p>
-</section>
 </main>
 <footer>
   <nav aria-label="Informations légales">
     <a href="mentions-legales.html">Mentions légales</a>
-    <a href="confidentialite.html">Politique de confidentialité</a>
-    <a href="#" class="gerer-cookies">Gérer mes cookies</a>
+    <a href="confidentialite.html">Confidentialité</a>
+    <a href="index.html#gerer-cookies">Gérer mes cookies</a>
   </nav>
   <p>© <span class="year">2026</span> NoPépin</p>
 </footer>
 <script>
 {
-  document.querySelectorAll(".gerer-cookies").forEach(a => a.addEventListener("click", e => { e.preventDefault(); window.openAxeptioCookies && window.openAxeptioCookies(); }));
   document.querySelectorAll(".year").forEach(el => el.textContent = new Date().getFullYear());
 }
 </script>
